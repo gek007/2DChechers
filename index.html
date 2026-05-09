@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velvet Checkers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Playable in a standard browser</p>
+        <h1>Velvet Checkers</h1>
+        <p class="lede">
+          A lacquered, sound-reactive checkers board with polished animation, full move rules,
+          and built-in self-play so the game can test itself.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-label">Mode</span>
+          <strong id="modeLabel">Human vs AI</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Turn</span>
+          <strong id="turnLabel">White</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Status</span>
+          <strong id="statusLabel">White to move</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board-panel">
+        <div class="board-frame">
+          <div class="board-header">
+            <div>
+              <p class="panel-kicker">Table</p>
+              <h2>Match Board</h2>
+            </div>
+            <button id="soundToggle" class="ghost-button" type="button" aria-pressed="true">Sound On</button>
+          </div>
+          <div class="board-wrap">
+            <div class="coords coords-top" aria-hidden="true"></div>
+            <div class="board-body">
+              <div class="coords coords-side" aria-hidden="true"></div>
+              <div id="board" class="board" role="grid" aria-label="Checkers board"></div>
+              <div class="coords coords-side right" aria-hidden="true"></div>
+            </div>
+            <div class="coords coords-bottom" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="control-panel">
+        <section class="card">
+          <p class="panel-kicker">Match Setup</p>
+          <h2>Choose a mode</h2>
+          <div class="button-stack">
+            <button class="mode-button is-active" data-mode="human-ai" type="button">Human vs AI</button>
+            <button class="mode-button" data-mode="human-human" type="button">Human vs Human</button>
+            <button class="mode-button" data-mode="ai-ai" type="button">AI vs AI</button>
+            <button id="swapSideButton" class="ghost-button" type="button">Play as Black</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <p class="panel-kicker">Controls</p>
+          <h2>Run the game</h2>
+          <div class="button-stack">
+            <button id="newGameButton" type="button">New Game</button>
+            <button id="autoPlayButton" type="button">Start Self-Play</button>
+            <button id="pauseButton" class="ghost-button" type="button">Pause</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <p class="panel-kicker">Captured</p>
+          <h2>Material</h2>
+          <div class="capture-row">
+            <div>
+              <span class="capture-label">White lost</span>
+              <strong id="whiteCaptured">0</strong>
+            </div>
+            <div>
+              <span class="capture-label">Black lost</span>
+              <strong id="blackCaptured">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <p class="panel-kicker">Match Feed</p>
+          <h2>Recent moves</h2>
+          <ol id="moveLog" class="move-log" aria-live="polite"></ol>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
